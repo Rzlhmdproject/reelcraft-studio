@@ -109,7 +109,9 @@ export function StagePreview916({
     tl.fromTo(cardRef.current, { y: 14, opacity: 0.85 }, { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" }, 0);
 
     tlRef.current = tl;
-    return () => tl.kill();
+    return () => {
+      tl.kill();
+    };
   }, [activeScene.id, activeScene.camera_move, sceneDur, project.polish.dof_blur_px]);
 
   useEffect(() => {
@@ -235,7 +237,7 @@ export function StagePreview916({
                 </div>
                 {activeScene.ui_items.slice(0, 2).map((item, i) => (
                   <div key={`${item}-${i}`} className="truncate text-[9.5px] font-medium text-slate-600">
-                    • {item}
+                    - {item}
                   </div>
                 ))}
               </div>
