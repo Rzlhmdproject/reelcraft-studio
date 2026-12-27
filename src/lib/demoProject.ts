@@ -1,0 +1,137 @@
+import type { BgmTrack, StoryboardProject } from "@/types/storyboard";
+
+export const BGM_LIBRARY: BgmTrack[] = [
+  {
+    id: "bgm-warm-office",
+    name: "Warm Morning Lo-Fi",
+    bpm: 88,
+    mood: "Hangat & Fokus",
+    file: "assets/bgm/warm-morning-lofi.mp3",
+  },
+  {
+    id: "bgm-clean-piano",
+    name: "Minimal Studio Piano",
+    bpm: 94,
+    mood: "Editorial & Tenang",
+    file: "assets/bgm/minimal-studio-piano.mp3",
+  },
+  {
+    id: "bgm-light-pulse",
+    name: "Crisp Tech Pulse",
+    bpm: 108,
+    mood: "Ringan & Enerjik",
+    file: "assets/bgm/crisp-tech-pulse.mp3",
+  },
+];
+
+export const DEMO_PROJECT: StoryboardProject = {
+  id: "demo-atur-gaji",
+  title: "Tips Atur Gaji Pertama 50/30/20",
+  status: "Siap Render",
+  aspect_ratio: "9:16",
+  tone: "Santai",
+  presenter_enabled: true,
+  target_lufs: -16,
+  bgm_ducking_db: -24,
+  bgm_track_id: "bgm-warm-office",
+  updated_at: new Date().toISOString(),
+  theme_tokens: {
+    bg_canvas: "#201E1C",
+    bg_panel: "#2B2825",
+    ink: "#F7F6F2",
+    accent_primary: "#16A34A",
+    accent_secondary: "#2563EB",
+    highlight: "#FDE047",
+    font_family: "Inter",
+    card_radius_px: 22,
+  },
+  polish: {
+    film_grain_pct: 3,
+    vignette_pct: 10,
+    dof_blur_px: 5,
+  },
+  scenes: [
+    {
+      id: "sc-hook",
+      chapter: "Hook",
+      title: "Gak usah pusing...",
+      duration_sec: 5.5,
+      voiceover_text:
+        "Baru gajian tapi saldo cepat habis? Pakai rumus simpel ini!",
+      caption_chunks: [
+        "Baru gajian tapi saldo",
+        "cepat habis? Pakai",
+        "rumus simpel ini!",
+      ],
+      background_mode: "warm_sunlit_office",
+      camera_move: "hero_push_in",
+      presenter_pose: "idle_closed",
+      ui_component: "comparison_tiles",
+      ui_items: ["Boros tanpa catatan", "Lupa nabung awal", "Rumus 50/30/20"],
+      sfx_events: [
+        { id: "sfx-1", type: "pop", offset_sec: 0.4, volume_db: -9 },
+        { id: "sfx-2", type: "whoosh", offset_sec: 5.2, volume_db: -9 },
+      ],
+    },
+    {
+      id: "sc-step-1",
+      chapter: "Step 1",
+      title: "50% Kebutuhan Pokok",
+      duration_sec: 9.5,
+      voiceover_text:
+        "Pertama, sisihkan lima puluh persen gaji di awal untuk kebutuhan wajib seperti makan, kos, dan transport.",
+      caption_chunks: [
+        "Pertama, sisihkan lima puluh",
+        "persen gaji di awal",
+        "untuk kebutuhan wajib",
+        "makan, kos, dan transport.",
+      ],
+      background_mode: "warm_sunlit_office",
+      camera_move: "subtle_drift",
+      presenter_pose: "point_up",
+      ui_component: "macos_mockup",
+      ui_items: ["Makan & harian", "Kos & utilitas", "Transportasi rutin"],
+      sfx_events: [{ id: "sfx-3", type: "click", offset_sec: 1.2, volume_db: -9 }],
+    },
+    {
+      id: "sc-step-2",
+      chapter: "Step 2",
+      title: "30% Gaya Hidup Aman",
+      duration_sec: 10.5,
+      voiceover_text:
+        "Kedua, tiga puluh persen boleh dipakai untuk ngopi, langganan, dan hiburan tanpa rasa bersalah.",
+      caption_chunks: [
+        "Kedua, tiga puluh persen",
+        "boleh dipakai untuk ngopi,",
+        "langganan, dan hiburan",
+        "tanpa rasa bersalah.",
+      ],
+      background_mode: "warm_sunlit_office",
+      camera_move: "rack_focus_dof",
+      presenter_pose: "talk_open",
+      ui_component: "progressive_checklist",
+      ui_items: ["Ngopi & hangout", "Streaming & hobi", "Tetap di batas 30%"],
+      sfx_events: [{ id: "sfx-4", type: "pop", offset_sec: 0.8, volume_db: -9 }],
+    },
+    {
+      id: "sc-cta",
+      chapter: "CTA",
+      title: "20% Tabungan Otomatis",
+      duration_sec: 9.5,
+      voiceover_text:
+        "Terakhir, dua puluh persen langsung masuk tabungan atau dana darurat. Simpan video ini dan komen mau template!",
+      caption_chunks: [
+        "Terakhir, dua puluh persen",
+        "masuk dana darurat.",
+        "Simpan video ini dan",
+        "komen mau template!",
+      ],
+      background_mode: "warm_sunlit_office",
+      camera_move: "hero_push_in",
+      presenter_pose: "thumbs_up_cta",
+      ui_component: "summary_badge",
+      ui_items: ["Dana Darurat", "Tabungan Otomatis", "Komen MAU TEMPLATE"],
+      sfx_events: [{ id: "sfx-5", type: "chime", offset_sec: 0.6, volume_db: -9 }],
+    },
+  ],
+};
