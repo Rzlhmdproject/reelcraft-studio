@@ -41,6 +41,33 @@ function chunkCaptionWords(text: string, size = 4): string[] {
   return chunks.length ? chunks : ["..."];
 }
 
+function normalizeFallbackScene(
+  base: Partial<Scene> | undefined,
+  overrides: {
+    id: string;
+    duration_sec: number;
+    title: string;
+    voiceover_text: string;
+    caption_chunks: string[];
+    chapter: string;
+  }
+): Scene {
+  return {
+    id: overrides.id,
+    chapter: base?.chapter ?? overrides.chapter,
+    title: overrides.title,
+    duration_sec: overrides.duration_sec,
+    voiceover_text: overrides.voiceover_text,
+    caption_chunks: overrides.caption_chunks,
+    background_mode: base?.background_mode ?? "warm_sunlit_office",
+    camera_move: base?.camera_move ?? "subtle_drift",
+    presenter_pose: base?.presenter_pose ?? "idle_closed",
+    ui_component: base?.ui_component ?? "macos_mockup",
+    ui_items: base?.ui_items ?? [],
+    sfx_events: base?.sfx_events ?? [],
+  };
+}
+
 export function buildLocalFallbackStoryboard(
   params: Pick<GenerateStoryboardRequest, "topic" | "durationSec" | "tone" | "ctaText">
 ): StoryboardProject {
@@ -49,28 +76,29 @@ export function buildLocalFallbackStoryboard(
   const step = Math.round(((target - hook - 6) / 2) * 2) / 2;
   const cta = Math.max(5, target - hook - step * 2);
   const [s0, s1, s2, s3] = DEMO_PROJECT.scenes;
+  const stamp = Date.now();
 
   return {
     ...DEMO_PROJECT,
-    id: `proj-${Date.now()}`,
+    id: `proj-${stamp}`,
     title: params.topic,
     status: "Draft",
     tone: params.tone ?? "Santai",
     updated_at: new Date().toISOString(),
     scenes: [
-      {
-        ...s0,
-        id: `sc-1-${Date.now()}`,
+      normalizeFallbackScene(s0, {
+        id: `sc-1-${stamp}`,
+        chapter: "Hook",
         duration_sec: hook,
         title: params.topic,
         voiceover_text: `Pengen paham ${params.topic.toLowerCase()} dengan cepat? Ikuti langkah simpel ini.`,
         caption_chunks: chunkCaptionWords(
           `Pengen paham ${params.topic.toLowerCase()} dengan cepat? Ikuti langkah simpel ini.`
         ),
-      },
-      {
-        ...s1,
-        id: `sc-2-${Date.now()}`,
+      }),
+      normalizeFallbackScene(s1, {
+        id: `sc-2-${stamp}`,
+        chapter: "Poin 1",
         duration_sec: step,
         title: "Poin Inti Pertama",
         voiceover_text:
@@ -78,10 +106,10 @@ export function buildLocalFallbackStoryboard(
         caption_chunks: chunkCaptionWords(
           "Pertama, fokus pada satu masalah utama agar hasil langsung terasa."
         ),
-      },
-      {
-        ...s2,
-        id: `sc-3-${Date.now()}`,
+      }),
+      normalizeFallbackScene(s2, {
+        id: `sc-3-${stamp}`,
+        chapter: "Poin 2",
         duration_sec: step,
         title: "Langkah Eksekusi",
         voiceover_text:
@@ -89,10 +117,10 @@ export function buildLocalFallbackStoryboard(
         caption_chunks: chunkCaptionWords(
           "Kedua, terapkan langkah berurutan agar hasilnya konsisten dan rapi."
         ),
-      },
-      {
-        ...s3,
-        id: `sc-4-${Date.now()}`,
+      }),
+      normalizeFallbackScene(s3, {
+        id: `sc-4-${stamp}`,
+        chapter: "CTA",
         duration_sec: cta,
         title: params.ctaText || "Simpan & Komen GOKIL",
         voiceover_text: params.ctaText
@@ -101,7 +129,7 @@ export function buildLocalFallbackStoryboard(
         caption_chunks: chunkCaptionWords(
           params.ctaText || "Simpan video ini dan komen gokil di bawah!"
         ),
-      },
+      }),
     ],
   };
 }
